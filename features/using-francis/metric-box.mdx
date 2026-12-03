@@ -38,7 +38,7 @@ Click a metric box to open its settings, grouped in the sidebar.
     Auto inherits the unit from the row in the model, or override it with number, percentage, or a currency (DKK, EUR, USD, or GBP).
   </Accordion>
   <Accordion title="Scale">
-    Default, no scaling, thousands, millions, or billions. Default inherits the model-wide scale set in model settings, reached from the three-dot menu next to the model name in the top-left corner.
+    Auto, No scaling, Thousands, Millions, or Billions. Auto uses the scale set on the row in the model.
   </Accordion>
   <Accordion title="Decimals">
     Auto, or a fixed precision from 0 to 6 decimal places. Auto shows no decimals for values above 100, and otherwise targets three significant digits, so 99.532 displays as 99.5 and 4.514 as 4.51.
@@ -47,17 +47,17 @@ Click a metric box to open its settings, grouped in the sidebar.
 
 ### Comparison
 
-An optional second line under the number, showing how the metric moved against another source. Leave the comparison source empty and the box shows the number on its own.
+An optional second line under the number, showing how the metric moved against another source. A new metric box compares against Actuals, last year, as a percentage. To show the number on its own, turn off the **Comparison** section.
 
 <AccordionGroup>
   <Accordion title="Source">
-    The version or actuals variant to compare against, such as Actuals (last year) or a saved budget.
+    The version or actuals variant to compare against, such as a saved budget or Actuals, last year.
   </Accordion>
   <Accordion title="Type">
     How the difference is expressed: percent (the relative change), absolute (the difference in the metric's own unit), multiples (the metric as a multiple of the comparison, such as 1.4x), percent + absolute (both figures on one line), or index (the metric relative to the comparison, with the comparison as the base).
   </Accordion>
   <Accordion title="Label">
-    Free text shown after the comparison figure, such as "vs. Actuals, last year". Use it to name what the number is measured against, since the comparison source isn't otherwise visible on the dashboard.
+    Free text shown after the comparison figure. Leave it empty and the box shows "vs." followed by the name of the comparison source, such as "vs. Actuals, last year".
   </Accordion>
 </AccordionGroup>
 

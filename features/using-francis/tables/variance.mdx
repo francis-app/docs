@@ -22,7 +22,7 @@ These settings sit in the sidebar and apply to the whole table.
     The table's title.
   </Accordion>
   <Accordion title="Number scaling">
-    Default, no scaling, thousands, millions, or billions. Default inherits the model-wide scale set in model settings, reached from the three-dot menu next to the model name in the top-left corner.
+    No scaling, Thousands, Millions, or Billions. A new table uses No scaling. Tables don't take the model-wide scale, and percentage rows are never scaled.
   </Accordion>
   <Accordion title="Decimals">
     Auto, or a fixed precision from 0 to 6 decimal places (0, 0.1, 0.12, 0.123, 0.1234, 0.12345, 0.123456). Auto shows no decimals for values above 100, and otherwise targets three significant digits, so 99.532 displays as 99.5 and 4.514 as 4.51. For consistent decimals across a block, set this at the section level.
@@ -31,7 +31,7 @@ These settings sit in the sidebar and apply to the whole table.
 
 ### Column group
 
-A table is one or more column groups placed side by side. Click a column group in the table to open its settings.
+A table is one or more column groups placed side by side. Select the table, then click a column group under **Column groups** in the sidebar to open its settings.
 
 <AccordionGroup>
   <Accordion title="Title">
@@ -44,14 +44,14 @@ A table is one or more column groups placed side by side. Click a column group i
 
 ### Columns
 
-Click an individual column within the group to open its settings. Use **Add column** to add more. Columns come in two kinds.
+Click an individual column under its group in the sidebar to open its settings. Use **Add column** to add more. Columns come in two kinds.
 
 #### Value columns
 
 Display values from a source. The first value column is the anchor, most often actuals, and diffs measure against it.
 
 <AccordionGroup>
-  <Accordion title="Title">
+  <Accordion title="Name">
     The column heading. It labels the source the column displays, so it doesn't create an empty column to fill in.
   </Accordion>
   <Accordion title="Source">
@@ -61,7 +61,7 @@ Display values from a source. The first value column is the anchor, most often a
 
 #### Diff columns
 
-Show the difference between two value columns, most often budget or actuals (last year) measured against the anchor.
+Show the difference between two value columns, most often budget or last year's actuals measured against the anchor.
 
 <AccordionGroup>
   <Accordion title="Type">

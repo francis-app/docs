@@ -19,7 +19,7 @@ round("Assets"[0] - "Liabilities"[0] - "Equity"[0]) # Should return 0
     Have all balance sheet accounts been mapped? If not, map the missing accounts to the relevant rows in Francis.
   </Step>
   <Step title="Check for misclassified accounts">
-    Have you incorrectly mapped P&L accounts to the balance sheet, or vice versa? Check the account category label (I, EX, A, or L) in the mapping interface. Any account showing I or EX on a balance sheet row is in the wrong place. Move it to the correct section.
+    Have you incorrectly mapped P&L accounts to the balance sheet, or vice versa? Check the account category label (I, EX, A, L, or EQ) in the mapping interface. Any account showing I or EX on a balance sheet row is in the wrong place. Move it to the correct section.
   </Step>
   <Step title="Check for wrong-side mappings">
     Have you mapped asset accounts to the liability side, or vice versa? Francis flips the sign of liability accounts, so a wrong-side mapping causes a mismatch. Remap to the correct side.
@@ -31,7 +31,7 @@ round("Assets"[0] - "Liabilities"[0] - "Equity"[0]) # Should return 0
     Does the balance sheet contain rows with values not sourced from your GL? Review each row. Any row driven by a hardcoded value or formula not tied to your GL mapping will cause a mismatch. Remove it or map it to a GL account.
   </Step>
   <Step title="Adjust retained earnings">
-    If you use QuickBooks Online, Xero, or NetSuite, have you manually adjusted retained earnings? If not, apply the adjustment. See your [integration setup guide](/integrations) for the steps.
+    If you use QuickBooks Online, NetSuite, or a Xero (legacy) connection, have you manually adjusted retained earnings? If not, apply the adjustment. See your [integration setup guide](/integrations/overview) for the steps.
   </Step>
 </Steps>
 

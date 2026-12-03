@@ -35,15 +35,15 @@ Syncing is on-demand. Francis does not auto-sync or run scheduled syncs, but you
 Trigger a sync from either of two places:
 
 - **Integrations page**: sync each data source individually.
-- **Left sidebar**: use the **Data source** card at the bottom to sync all data sources at once.
+- **Left sidebar**: use the **Data sources** card at the bottom to sync all data sources at once.
 
-The Data source card also shows the last sync date. It turns yellow, then red, as that date ages, so a stale data source is easy to spot from the model.
+The Data sources card also shows how long ago your data was last updated. Its status turns yellow when a data source hasn't been updated for 30 days, so a stale data source is easy to spot from the model. It turns red when a data source has an error, such as a failed sync or a lost connection.
 
 ### Global vs delta sync
 
 The first sync is always a global sync: Francis pulls the full history from the connected source, back to its earliest data. This one can take a while.
 
-A delta sync pulls only what's new since the last run, which is much faster. It is currently available for Visma e-conomic and Microsoft Business Central. For those integrations, Francis runs a delta sync after the initial global sync, and falls back to a global sync if it detects system changes to historical data. You don't have to choose between the two. Francis always routes to the right one.
+A delta sync pulls only what's new since the last run, which is much faster. It is currently available for Visma e-conomic, Microsoft Business Central, and Xero. For those integrations, Francis runs a delta sync after the initial global sync, and falls back to a global sync if it detects system changes to historical data. You don't have to choose between the two. Francis always routes to the right one.
 
 A delta sync cannot leave gaps in your data. Because Francis detects changes to historical data and routes to a global sync automatically, a delta sync is never the reason an entry is missing or a historical figure is stale. If data you expect is missing, the cause sits upstream of syncing: the entry isn't booked, the account isn't mapped, or the month falls outside the actuals you're looking at. Work through [the diagnostic steps below](#faq) rather than re-running syncs.
 
