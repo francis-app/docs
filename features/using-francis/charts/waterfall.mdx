@@ -19,7 +19,7 @@ Click a chart to open its settings, grouped in the sidebar. Remove a group with 
     The span of data the chart shows. Choose a dynamic range (Last month, YTD, LTM, Full year, Last year, or Next year) or set a Custom range. Dynamic ranges resolve against the Last close date set for the model, so they roll forward automatically as you close each period.
   </Accordion>
   <Accordion title="Colors">
-    The color palette applied to the columns. Options are Ocean blue, Olive green, Sun burst, Death star, Pastel, Nature, Temperature, Dawn, Blue, Green, Orange, Red, Pink, Purple, and Gray. Override the palette on an individual column from the column settings.
+    The color palette applied to the columns. Options are Ocean blue, Olive green, Sun burst, Death star, Pastel, Nature, Temperature, Dawn, Blue, Green, Orange, Red, Pink, Purple, and Gray. Override the color of the start and end columns from their column settings.
   </Accordion>
   <Accordion title="Grid">
     The gridlines behind the chart: No grid, Horizontal only, Vertical only, or Both.
@@ -28,7 +28,7 @@ Click a chart to open its settings, grouped in the sidebar. Remove a group with 
     What the waterfall bridges between. This choice determines whether the intermediate steps are model values or source differences, and what you enter under Columns.
 
     - **Rows**: bridge two rows, such as revenue to net profit. The intermediate steps are values from the model, like COGS, OPEX, depreciation, and financial items. Choose a single source up front, then enter the start, end, and intermediate steps under Columns.
-    - **Sources**: bridge two sources of the same line, such as budget revenue to actual revenue. The intermediate steps are the differences between the two sources, for example the gap between budget and actual revenue for bicycle hardware. Choose the two sources to bridge, **From** and **To**, up front, then enter the start, end, and intermediate steps under Columns.
+    - **Versions**: bridge two sources of the same line, such as budget revenue to actual revenue. The intermediate steps are the differences between the two sources, for example the gap between budget and actual revenue for bicycle hardware. Choose the two sources to bridge, **From** and **To**, up front, then enter the start, end, and intermediate steps under Columns.
   </Accordion>
 </AccordionGroup>
 
@@ -37,18 +37,18 @@ Click a chart to open its settings, grouped in the sidebar. Remove a group with 
 The columns shown in the chart. Column order sets the left-to-right order: the top column shows first, then the next, and so on. How you fill them in depends on the Bridge setting.
 
 - **Rows bridge**: the first two columns you enter are the start and end, for example revenue and net profit. Enter rows, groups, or calculations between them as the intermediate steps that bridge start to end, for example COGS, OPEX, depreciation, and financial items. You set both the start and end yourself.
-- **Sources bridge**: you enter a single column, which automatically becomes both the start and end, so you compare like with like across the two sources. For example, a group showing consolidated revenue forms the start (its **From** source) and the end (its **To** source). Add columns between them as the intermediate steps. Each shows the source difference for one component, such as the rows inside that group (hardware, projects, and licenses) or the Revenue sub-sheets from each entity (Veloton ApS and Veloton Ltd).
+- **Versions bridge**: you enter a single column, which automatically becomes both the start and end, so you compare like with like across the two sources. For example, a group showing consolidated revenue forms the start (its **From** source) and the end (its **To** source). Add columns between them as the intermediate steps. Each shows the source difference for one component, such as the rows inside that group (hardware, projects, and licenses) or the Revenue sub-sheets from each entity (Veloton ApS and Veloton Ltd).
 
 The chart automatically adds a **residual** so the waterfall always bridges from start to end. Use it as a check: a large residual means your intermediate steps don't fully account for the movement between start and end.
 
 Click a column to reveal its own settings.
 
 <AccordionGroup>
-  <Accordion title="Title">
+  <Accordion title="Label">
     The column name. Defaults to the name of the row, group, or calculation the column is drawn from; override it to rename the column.
   </Accordion>
   <Accordion title="Color">
-    Override the palette color assigned to this column.
+    The color of the column. Available on the start and end columns only.
   </Accordion>
 </AccordionGroup>
 
@@ -56,7 +56,7 @@ Click a column to reveal its own settings.
 
 <AccordionGroup>
   <Accordion title="Content">
-    The chart title. Defaults to the name of the row, group, or calculation the chart is drawn from; override it with free text.
+    The chart title, as free text.
   </Accordion>
   <Accordion title="Align">
     Position the title to the left, center, or right.
@@ -68,9 +68,6 @@ Click a column to reveal its own settings.
 <AccordionGroup>
   <Accordion title="Line">
     Show or hide the x-axis line.
-  </Accordion>
-  <Accordion title="Slant">
-    Rotate the x-axis labels by 0, 15, 30, 45, 60, 75, or 90 degrees.
   </Accordion>
 </AccordionGroup>
 

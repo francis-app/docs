@@ -155,7 +155,7 @@ Francis supports a set of built-in functions (`avg()`, `sum()`, `if()`, and othe
     ```
   </Accordion>
   <Accordion title='avg_last("row_name", num_months)'>
-    Average over the last n months.
+    Average over the n months before the current month. The current month is not included.
 
     ```
     avg_last("Revenue", 6)
@@ -183,7 +183,7 @@ Francis supports a set of built-in functions (`avg()`, `sum()`, `if()`, and othe
     ```
   </Accordion>
   <Accordion title='median_last("row_name", num_months)'>
-    Median over the last n months.
+    Median over the n months before the current month. The current month is not included.
 
     ```
     median_last("Revenue", 6)
@@ -211,14 +211,14 @@ Francis supports a set of built-in functions (`avg()`, `sum()`, `if()`, and othe
     ```
   </Accordion>
   <Accordion title='sum_last("row_name", num_months)'>
-    Sum over the last n months.
+    Sum over the n months before the current month. The current month is not included.
 
     ```
     sum_last("Revenue", 6)
     ```
   </Accordion>
   <Accordion title='receivables("row_name", payment_days)'>
-    Accumulates revenue from prior months based on a payment days assumption. Assumes 30 days per month. The `payment_days` argument must be hardcoded and cannot reference a row.
+    Sums the row over the most recent `payment_days` days, starting with the current month and counting each month as 30 days. `receivables("Revenue", 30)` returns the current month, and `receivables("Revenue", 45)` returns the current month plus half of the previous month. The `payment_days` argument must be hardcoded and cannot reference a row.
 
     ```
     receivables("Revenue", 30)
@@ -360,10 +360,10 @@ Francis supports a set of built-in functions (`avg()`, `sum()`, `if()`, and othe
     Occurs when a formula references a row that no longer exists, typically because it was deleted.
   </Accordion>
   <Accordion title="#BAD_ARG">
-    Occurs when an argument passed to a function does not match the expected type, such as passing a boolean where a number is expected.
+    Occurs when a function gets a number it does not accept. `if_month()` accepts whole numbers from 1 to 12, and `if_quarter_month()` accepts whole numbers from 1 to 3.
   </Accordion>
   <Accordion title="#BAD_TYPE">
-    Occurs when an argument is of an incompatible type, such as passing a number where a range is expected.
+    Occurs when a value has the wrong type for where it is used, such as a true/false condition where a number is expected, or a number where a condition is expected.
   </Accordion>
   <Accordion title="#REF_ERR">
     Returned when a formula references a cell that itself contains an error. Resolve the error in the source cell first.

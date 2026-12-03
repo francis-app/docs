@@ -35,41 +35,42 @@ Every primitive fills the full horizontal width by default, and you can't set a 
 
 ## Date settings and the Last Close month
 
-Set the **Last Close** month in the top bar. This setting syncs with your model. Several date ranges used in tables, metric boxes and charts (Last month, YTD, LTM, Full year, Last year, and Next year) update dynamically from it, and actuals in charts and tables display through the Last Close month. For a fixed range instead, choose **Custom dates**.
+Set the **Last Close** month in the top bar. This setting syncs with your model. Several date ranges used in tables, metric boxes and charts (Last month, YTD, LTM, Full year, Last year, and Next year) update dynamically from it, and actuals in charts and tables display through the Last Close month. For a fixed range instead, choose **Custom**.
 
 To update the dashboard to a new month's close, update the Last Close month and all tables, charts and metric boxes that reference dynamic ranges update automatically.
 
 ## Sharing and exporting dashboards
 
-You can share a dashboard three ways:
+You can share a dashboard four ways:
 
 1. **Workspace access**: owners, admins, editors, and viewers reach dashboards the same way they reach sheets in the model.
 2. **Limited Viewer access**: invite specific people into a specific dashboard as Limited Viewers.
-3. **PDF export**: download the dashboard as a PDF.
+3. **PDF export**: click **Export** and choose **Export to PDF**.
+4. **HTML export**: click **Export** and choose **Export to HTML**. You get a single HTML file that opens in any browser. It has no page breaks, and readers can expand and collapse table groups.
 
 Inviting people into a dashboard means no space restrictions. Tables can be as wide and as long as you need.
 
-A PDF is fixed and opens easily across devices, but it introduces space restrictions on primitive width and length. Before exporting, make sure no primitive breaks across a page or runs too wide. Where one does, add a spacer to push it onto the next page.
+A PDF is fixed and opens easily across devices, but it introduces space restrictions on primitive width and length. Francis blocks the PDF export while any primitive spans a page break, and shows a **Cannot export PDF** message with the number of page-spanning primitives. Before exporting, make sure no primitive breaks across a page or runs too wide. Where one does, add a spacer to push it onto the next page.
 
 A spacer only helps a primitive that fits on a page but straddles a break. A table taller than a page can't be pushed anywhere useful, and no primitive splits across pages. Fix that one in the model instead: a table shows one section, so split the section in two and place a table for each. If you don't want to restructure the model you forecast in, build a separate reporting sheet whose sections hold [calculations](/features/using-francis/components) referencing the rows you want, sized so each section fits a page.
 
-### Canvas and Print Preview
+### Canvas and Print preview
 
 Dashboards have two view modes to guide this work:
 
 - **Canvas**: one continuous canvas with no page breaks. Use it for dashboards you invite people into.
-- **Print Preview**: shows page breaks and flags any space-restriction violations with red lines. Use it when you plan to export to PDF.
+- **Print preview**: shows page breaks and flags any space-restriction violations with red lines. Use it when you plan to export to PDF.
 
 ## FAQ
 
 <AccordionGroup>
   <Accordion title="Can I show just some groups in a dashboard, not an entire section?" id="faq-partial-section">
-    No. A dashboard shows a whole section, not a subset of it, and rows with no activity can't be hidden either. To present a narrower view, build a separate section in the model with [calculations](/features/using-francis/components) that reference exactly the groups and rows you want, and share that section instead.
+    Not individually. A table shows a whole section, and you can't remove single groups or hide rows with no activity. You can collapse a group so that only its total row shows: click the arrow next to the group name. New tables start with every group collapsed, and exports show the groups as you left them. To present a narrower view, build a separate section in the model with [calculations](/features/using-francis/components) that reference exactly the groups and rows you want, and share that section instead.
   </Accordion>
   <Accordion title="My table is longer than one page. Can it print across two?" id="faq-table-across-pages">
     No. No primitive splits across pages in a PDF, and a table sizes itself to its content, so a table taller than a page can't be made to fit or continue overleaf. A spacer won't help either, since it can only move a primitive that already fits.
 
-    Split it in the model. A table shows one section, so divide that section into two and put a table for each on its own page. To leave your forecast model untouched, build a separate reporting sheet whose sections hold calculations referencing the rows you want, each section sized to fit a page. Use Print Preview to check where the breaks land.
+    Collapse groups first, since a collapsed group shows only its total row. If the table is still too tall, split it in the model. A table shows one section, so divide that section into two and put a table for each on its own page. To leave your forecast model untouched, build a separate reporting sheet whose sections hold calculations referencing the rows you want, each section sized to fit a page. Use Print preview to check where the breaks land.
 
     Sharing the dashboard rather than exporting it removes the constraint entirely. Tables can be as long as you need for people you invite in as Limited Viewers.
   </Accordion>

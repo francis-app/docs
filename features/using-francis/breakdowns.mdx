@@ -55,13 +55,13 @@ Formulas on subsheets can reference other sheets in your model using standard Fr
 
 ### Apply an entity breakdown
 
-Hover over the consolidated sheet, open the action menu (...), choose **Breakdown**, and select **Entity**. Francis creates one subsheet for each of the first 20 entities. If you have more than 20, the remainder roll up into an **Unallocated** subsheet. Use **Adjust breakdown** to add individual subsheets for entities 21, 22, and so on.
+Hover over the consolidated sheet, open the action menu (...), choose **Breakdown**, and select **Entity**. With 20 entities or fewer, Francis creates one subsheet per entity. With more than 20, Francis creates subsheets for the first 19 and collects the rest in one subsheet named **Other**. Use **Adjust breakdown** to give any of those entities its own subsheet.
 
 ### Apply a dimension breakdown
 
 Dimensions come straight from your accounting system. When you connect it, Francis detects every dimension and dimension value tagged on your journal entries, so the dimensions available to break down by, department, project, channel, or whatever your system carries, need no setup on your side.
 
-Hover over the entity subsheet you want to break down, open the action menu (...), choose **Breakdown**, and select your dimension. Francis creates one subsheet for each of the first 20 dimension values. If you have more than 20, the remainder roll up into an **Unallocated** subsheet. Use **Adjust breakdown** to add individual subsheets for additional values. Journal entries with no value for that dimension also fall into **Unallocated**, so every actual is accounted for even when it isn't tagged.
+Hover over the entity subsheet you want to break down, open the action menu (...), choose **Breakdown**, and select your dimension. With 20 dimension values or fewer, Francis creates one subsheet per value. With more than 20, Francis creates subsheets for the first 19 and collects the rest in one subsheet named **Other**. Use **Adjust breakdown** to give any of those values its own subsheet. Journal entries with no value for that dimension belong to the value **Unallocated**, so every actual is accounted for even when it isn't tagged. **Unallocated** is sorted last, so with more than 20 values it sits inside **Other**.
 
 On a multi-entity model, apply the entity breakdown before the dimension breakdown. Francis treats dimension values locally, per accounting-system connection: even with a shared dimension like "department" across a group, each entity's values are evaluated separately and are not matched across entities. Applying a dimension breakdown first therefore only affects the dimension from a single entity and won't give you unified dimensions across the group.
 
@@ -110,7 +110,7 @@ Each breakdown layer multiplies the total number of subsheets you maintain. Two 
 
 ### Additional settings
 
-Once a breakdown is applied, three additional options appear in the action menu (...) on the parent sheet.
+Once a breakdown is applied, four additional options appear in the action menu (...) on the parent sheet: **Add sheet**, **Add rollup**, **Adjust breakdown**, and **Remove breakdown**.
 
 **Add sheet** creates a subsheet that is not tied to an entity or dimension value. Name it anything. Use this for consolidation adjustments that should only affect the consolidated view: eliminations, intercompany corrections, or top-level adjustments that must not flow back to individual entity or department P&Ls. It also makes it easy to add new entities or departments over time. Build out the subsheet manually and map the accounting system or department later.
 
@@ -124,7 +124,7 @@ Once a breakdown is applied, three additional options appear in the action menu 
 
 <Note>Eliminations is just another subsheet added manually, following the same structure as the other sheets.</Note>
 
-**Add roll-up** creates a consolidated view of a subset of subsheets. Open the action menu on the parent sheet, choose **Add roll-up**, and drag the relevant subsheets into it. The roll-up shows a combined view of those subsheets without affecting the individual subsheets themselves. Use this when you want a subconsolidation sitting below the full consolidated view.
+**Add rollup** creates a consolidated view of a subset of subsheets. Open the action menu on the parent sheet, choose **Add rollup**, and drag the relevant subsheets into it. The roll-up shows a combined view of those subsheets without affecting the individual subsheets themselves. Use this when you want a subconsolidation sitting below the full consolidated view.
 
 <Tree>
   <Tree.Folder name="Consolidated" defaultOpen>
@@ -159,7 +159,7 @@ Once a breakdown is applied, three additional options appear in the action menu 
 
 ## Line item breakdown
 
-A line item breakdown splits a single row rather than the whole sheet. Hover over the row, open the action menu (...), choose **Breakdown**, and select the dimension to split by. Francis creates one subrow per dimension value directly below the parent row. The parent row becomes a read-only roll-up of all subrows. The same 20-value limit applies: if the dimension has more than 20 values, the remainder roll up into an **Unallocated** subrow. Use **Adjust breakdown** to add subrows for additional values.
+A line item breakdown splits a single row rather than the whole sheet. Hover over the row, open the action menu (...), choose **Breakdown**, and select the dimension to split by. Francis creates one subrow per dimension value directly below the parent row. The parent row becomes a read-only roll-up of all subrows. The same default applies: if the dimension has more than 20 values, the first 19 get a subrow and the rest go into a subrow named **Other**. Open the row's action menu and choose **Customize breakdown** to add subrows for additional values.
 
 ### Line item breakdown vs. a group
 

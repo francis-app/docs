@@ -40,7 +40,7 @@ Use hardcoded when you already have a known investment plan and depreciation sch
     Add a **Depreciation** row below the asset register. The formula takes the rolling sum of all cost additions within the useful life and divides by the number of months. For a 5-year asset class:
 
     ```typescript
-    = sum("Cost addition" [-59:0]) / 60
+    = sum("Cost addition"[-59:0]) / 60
     ```
 
     When a new asset is added to the register, the depreciation row picks it up in the current period and runs for the full 60 months. Adjust the offset and divisor to match each asset class. Depreciation flows to the **Depreciation expense** line on the P&L as a non-cash charge, and to the accumulated depreciation balance on the balance sheet.

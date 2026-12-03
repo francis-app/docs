@@ -26,7 +26,7 @@ Limited Viewers are the exception. Their access is scoped to specific sheets and
 
 1. Go to **Settings > Workspace > Members**
 2. Click the gear icon next to the member's name
-3. Select **Remove from workspace**
+3. Select **Remove from workspace...**
 
 The member loses access immediately. Any work they contributed stays in place. Re-invite them if they need access again.
 
@@ -36,20 +36,21 @@ Only an Owner can promote another member to Owner.
 
 1. Go to **Settings > Workspace > Members**
 2. Click the gear icon next to the new Owner's name
-3. Select **Make owner**
+3. Select **Change role...**
+4. Set **Role** to **Owner** and click **Change role**
 
-Francis supports multiple Owners, so you don't need to remove yourself first. Once the new Owner is in place, change your own role to Admin, Editor, or Viewer as appropriate.
+Francis supports multiple Owners, so you don't need to remove yourself first. Once the new Owner is in place, change your own role to Admin, Editor, or Viewer as appropriate. A workspace must always have at least one Owner, so the only Owner can't change their own role or leave the workspace.
 
 ## Roles
 
-Francis has five roles: Owner, Admin, Editor, Viewer, and Limited Viewer. Change a member's role at any time by clicking the gear icon next to their name on the Members page.
+Francis has five roles: Owner, Admin, Editor, Viewer, and Limited Viewer. Change a member's role at any time by clicking the gear icon next to their name on the Members page and selecting **Change role...**.
 
 | Permission | Viewer | Editor | Admin | Owner |
 | :--- | :---: | :---: | :---: | :---: |
 | Transfer ownership | | | | X |
 | Delete workspace | | | | X |
 | Invite and manage Owners | | | | X |
-| Enable AI features | | | | X |
+| Enable the Francis Agent and MCP connectors | | | | X |
 | Invite and manage Admins, Editors, and Viewers | | | X | X |
 | Rename workspace | | | X | X |
 | Manage and update subscription | | | X | X |
@@ -71,7 +72,7 @@ Francis has five roles: Owner, Admin, Editor, Viewer, and Limited Viewer. Change
 
 ### Owner
 
-The member who creates the workspace is assigned Owner and holds the highest level of access. Owners can invite, remove, promote, or demote any member and are the only role that can delete the workspace or enable [AI features](/features/using-francis/ai-agent). Francis supports multiple Owners.
+The member who creates the workspace is assigned Owner and holds the highest level of access. Owners can invite, remove, promote, or demote any member and are the only role that can delete the workspace or enable the [Francis Agent](/features/using-francis/ai-agent) and [MCP connectors](/mcp-server). Francis supports multiple Owners.
 
 ### Admin
 
@@ -87,19 +88,19 @@ Viewers can see all models, download reports, view journal entry details, and re
 
 ### Limited Viewer
 
-Limited Viewers have the same permissions as Viewers but restricted to specific sheets and dashboards. Use this role for department heads or budget owners who need access to their own slice of the model without seeing the full financials.
+Limited Viewers see only the sheets and dashboards shared with them, plus the actuals and journal entries on those sheets. They can see and refresh all data sources. Unlike Viewers, they can't see charts or chart lists. Use this role for department heads or budget owners who need access to their own slice of the model without seeing the full financials.
 
-Because their access is scoped to individual sheets and dashboards, Limited Viewers are invited from the model, not from the Members page:
+Because their access is scoped to individual sheets and dashboards, Limited Viewers are invited from the model, not from the Members page. Only Owners and Admins can share a sheet or dashboard:
 
-1. Open the sheet or [dashboard](/features/using-francis/dashboards) you want to share
+1. In the sidebar, find the sheet or [dashboard](/features/using-francis/dashboards) you want to share
 2. Click the three-dot menu on the sheet or dashboard
-3. Select **Share**
-4. Enter the invitee's email address and confirm
+3. Select **Share...**
+4. Enter the invitee's email address and click **Invite**
 
 The invitee receives an email and joins the workspace as a Limited Viewer with access to that sheet or dashboard only. To give the same person access to more than one sheet or dashboard, repeat the invite from each one. Once they've joined, they appear on the Members page alongside everyone else, where an Owner or Admin can change their role or remove them from the workspace.
 
 <Note>
-  Limited Viewers are available on all plans as an add-on.
+  Limited Viewers are available on all plans as an add-on. Until the add-on is enabled for your workspace, **Share...** is greyed out. Contact [support@francis.app](mailto:support@francis.app) to enable it.
 </Note>
 
 ## FAQ

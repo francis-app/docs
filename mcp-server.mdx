@@ -1,21 +1,17 @@
 ---
 title: "MCP Server"
-description: "Connect Claude, ChatGPT, Cursor, and other AI clients to Francis through the Francis MCP server. Read-only access to your Francis data, available on every plan."
+description: "Connect Claude, ChatGPT, Cursor, and other AI clients to Francis through the Francis MCP server. Read your Francis data and make changes to your models, on every plan."
 icon:
   name: "server"
   style: "regular"
   library: "fontawesome"
 ---
 
-The Francis MCP server lets AI clients such as Claude, ChatGPT, and Cursor read your Francis data. Ask questions about your model in the AI tool you already use, without exporting to Excel or copying numbers into a chat.
+The Francis MCP server lets AI clients such as Claude, ChatGPT, and Cursor read your Francis data and make changes to your models. Ask questions and request changes in the AI tool you already use, without exporting to Excel or copying numbers into a chat.
 
-MCP (Model Context Protocol) is an open standard for connecting AI apps to external data. Any client that supports MCP can connect to Francis once a workspace Owner has authorized it.
+MCP (Model Context Protocol) is an open standard for connecting AI apps to external data. Francis accepts connections from a fixed list of [supported clients](#supported-clients), and a workspace Owner must authorize each client before members can connect it.
 
 ## What the MCP server can do
-
-<Info>
-  The MCP server is currently read-only. Write access is expected to launch by the end of 2026.
-</Info>
 
 Use it for questions like these:
 
@@ -23,20 +19,55 @@ Use it for questions like these:
 - _"Which OPEX accounts are furthest over forecast year to date?"_
 - _"Summarize the revenue trend for the e-commerce channel over the last 12 months."_
 
-{/* TODO: List the data the server exposes (e.g. models, sheets, components, actuals, forecasts, dimensions) and the tools it provides. */}
+And for changes like these:
+
+- _"Add a row for the new warehouse lease under OPEX and forecast it at 12,000 per month from July."_
+- _"Match the three unmapped marketing accounts to the Marketing row."_
+- _"Build a dashboard with revenue, gross margin, and EBITDA against budget."_
+
+### What a client can read
+
+A connected client reads the same data you can see in Francis:
+
+- Your workspaces and the models in them
+- Model structure: sheets, [breakdowns](/features/using-francis/breakdowns), sections, groups, and rows
+- Values and formulas, by month or aggregated by quarter, year, or fiscal year, and variances between two versions
+- The makeup of a value: its formula, mapped accounts, and the largest journal entries behind it
+- Date settings: last close, forecast start, and fiscal year start
+- GL accounts and their mapping state, plus mapping and breakdown issues in the model
+- Dimensions and dimension values
+- Data sources, with their sync status
+- Saved [versions](/features/using-francis/version-control) and [comment](/features/using-francis/comments) threads
+- [Dashboards](/features/using-francis/dashboards), their layout, and the figures their blocks show
+
+Any connected member can also ask the client to refresh the workspace's data sources.
+
+### What a client can change
+
+A client with permission to make changes can:
+
+- Set cell values and formulas
+- Add, rename, move, and delete rows, sections, and sheets
+- Match, unmatch, and ignore GL accounts in the account mappings
+- Change the last close, forecast start, and fiscal year start
+- Create, rename, and reorder dashboards, and add, update, and remove their blocks
+
+Two conditions must both hold before a client can make changes:
+
+1. **You are an Editor, Admin, or Owner.** Viewers and Limited Viewers get a read-only connection.
+2. **Let [client] make changes is on for the connection.** The setting is on by default when you connect. Turn it off on the consent screen, or later under **Settings > Account > Connected apps**, to keep the connection read-only even though your role allows changes.
 
 ## Availability
 
 The MCP server is available on every Francis plan at no extra cost.
 
-The MCP server isn't supported for [Limited Viewers](/features/admin/members-and-roles#limited-viewer). Every other role (Owner, Admin, Editor, and Viewer) can connect an authorized client.
+Every role can connect an authorized client: Owner, Admin, Editor, Viewer, and [Limited Viewer](/features/admin/members-and-roles#limited-viewer). The client acts with your access, so a Limited Viewer's connection reads only the sheets and dashboards shared with them.
 
 ## Setup
 
-Two things need to be in place before you can connect an app.
+A workspace Owner must authorize the client before you can connect it. Every client is off by default. An Owner turns each one on separately, under **Settings > Workspace > MCP connectors**. Once a client is authorized, any member of the workspace can connect it.
 
-1. **A workspace Owner must authorize the client.** Every client is off by default. An Owner turns each one on separately, under **Settings > AI > Authorized apps**. Once a client is authorized, any member of the workspace with full access can connect it.
-2. **You need full access to the workspace.** Members with Limited Viewer access can't connect apps to that workspace. An Owner or Admin can change your role under **Settings > Workspace > Members**.
+When you connect, Francis asks which workspaces to share with the client and whether the client may make changes. You can review and change both later under **Settings > Account > Connected apps**, which also shows the server URL and the setup steps for each client.
 
 <AccordionGroup>
   <Accordion title="Claude">
@@ -100,7 +131,7 @@ Two things need to be in place before you can connect an app.
     </Steps>
   </Accordion>
 
-  <Accordion title="GitHub Copilot">
+  <Accordion title="GitHub Copilot CLI">
     <Steps>
       <Step title="Add Francis as an MCP server">
         ```text
@@ -125,6 +156,22 @@ Two things need to be in place before you can connect an app.
       </Step>
     </Steps>
   </Accordion>
+
+  <Accordion title="Copilot Studio">
+    <Steps>
+      <Step title="In Copilot Studio, open your agent, click **Tools**, and choose **Add → Model Context Protocol (MCP)**">
+      </Step>
+      <Step title="Name it Francis, add a description, and paste the Francis MCP Server URL">
+        ```text
+        https://launch.francis.app/api/v1/mcp
+        ```
+      </Step>
+      <Step title="Under **Authentication**, choose **OAuth 2.0** with configuration type **Dynamic (with discovery)** and click **Add**">
+      </Step>
+      <Step title="When Copilot Studio asks you to connect, sign in to Francis and choose the workspaces to share">
+      </Step>
+    </Steps>
+  </Accordion>
 </AccordionGroup>
 
 ### Supported clients
@@ -135,8 +182,11 @@ Francis supports the following AI clients. A workspace Owner authorizes each one
 - Claude Code
 - ChatGPT
 - Codex
+- GitHub Copilot CLI
 - Cursor
-- GitHub
+- Copilot Studio
+
+Grok Bot connects through the Cursor client, so authorizing Cursor also allows Grok Bot.
 
 Using a client that isn't on the list? Email [support@francis.app](mailto:support@francis.app) and the Francis team will consider adding it.
 
@@ -144,15 +194,15 @@ Using a client that isn't on the list? Email [support@francis.app](mailto:suppor
 
 <AccordionGroup>
   <Accordion title="Can the AI change my model or numbers?">
-    Not yet. The MCP server is currently read-only. Write access is expected to launch by the end of 2026.
+    Yes, if you allow it. The client can change cell values and formulas, rows, sections, sheets, account mappings, model date settings, and dashboards. You need the Editor role or above, and **Let [client] make changes** must be on for the connection. To make a connection read-only, go to **Settings > Account > Connected apps**, open the menu next to the app, click **Configure**, and turn the setting off.
   </Accordion>
 
   <Accordion title="I can't connect my AI app to Francis">
-    Check two things. First, a workspace Owner must authorize that specific client under **Settings > AI > Authorized apps**, since every client is off by default. Second, you need full access to the workspace. Limited Viewers can't connect apps, so ask an Owner or Admin to change your role if you need access.
+    A workspace Owner must authorize that specific client under **Settings > Workspace > MCP connectors**, since every client is off by default. Ask an Owner to turn it on.
   </Accordion>
 
   <Accordion title="I'm a Limited Viewer. Can I use the MCP server?">
-    Not at the moment. The MCP server isn't supported for Limited Viewers. An Owner or Admin can change your role to Viewer or above under **Settings > Workspace > Members**.
+    Yes. Your connection reads only the sheets and dashboards shared with you. It can't make changes, because changes need the Editor role or above.
   </Accordion>
 
   <Accordion title="Does the MCP server cost extra?">
@@ -160,17 +210,15 @@ Using a client that isn't on the list? Email [support@francis.app](mailto:suppor
   </Accordion>
 
   <Accordion title="Which AI clients can I connect?">
-    Claude, Claude Code, ChatGPT, Codex, Cursor, and GitHub. Each client must be authorized separately by a workspace Owner before members can connect it.
+    Claude, Claude Code, ChatGPT, Codex, GitHub Copilot CLI, Cursor, and Copilot Studio. Each client must be authorized separately by a workspace Owner before members can connect it.
   </Accordion>
 
   <Accordion title="How do I stop an AI app from accessing our Francis data?">
-    An Owner can turn off a client under **Settings > AI > Authorized apps**. {/* TODO: Confirm that turning off a client revokes existing connections, and whether individual members can disconnect their own connection. */}
+    An Owner can turn off a client under **Settings > Workspace > MCP connectors**. Members can no longer connect that client, and its existing connections to the workspace end immediately. An Owner can also end one member's connection under **Connections** on the same page: open the menu next to the connection and click **Remove connection**. To disconnect your own app, go to **Settings > Account > Connected apps**, open the menu next to the app, and click **Disconnect**.
   </Accordion>
 
   <Accordion title="Can the AI see data I don't have access to in Francis?">
-    {/* TODO: Confirm whether the MCP server inherits the connecting member's permissions. */}
-
-    Answer coming soon.
+    No. The client acts with your access. It reads only the models, sheets, and dashboards you can see in Francis, and it can make changes only if your role allows them.
   </Accordion>
 
   <Accordion title="Is our financial data used to train AI models?">
@@ -180,8 +228,6 @@ Using a client that isn't on the list? Email [support@francis.app](mailto:suppor
   </Accordion>
 
   <Accordion title="Can I connect more than one workspace?">
-    {/* TODO: Confirm whether one connection covers multiple workspaces or each workspace needs its own connection. */}
-
-    Answer coming soon.
+    Yes. When you connect a client, you choose which workspaces to share, and one connection can cover several. To change them later, go to **Settings > Account > Connected apps**, open the menu next to the app, and click **Configure**. The client must be authorized in each workspace you select.
   </Accordion>
 </AccordionGroup>

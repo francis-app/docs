@@ -38,13 +38,13 @@ Hardcoded is acceptable for specific contracts with known amounts and timing. Us
     Add a **P&L recognized** row below each group. The formula takes the rolling sum of the last 12 months of annual payments and divides by 12:
 
     ```typescript
-    = -sum("Prepayments" [-11:0]) / 12
+    = -sum("Prepayments"[-11:0]) / 12
     ```
 
     For quarterly contracts, use the last 3 months divided by 3:
 
     ```typescript
-    = -sum("Quarterly prepayments" [-2:0]) / 3
+    = -sum("Quarterly prepayments"[-2:0]) / 3
     ```
 
     The formula is negative because it is an expense. When a new contract is added, the row picks it up in the current period and amortises it going forward. A 120k annual contract added in February produces a 10k monthly expense from that month onwards.

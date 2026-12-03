@@ -1,20 +1,19 @@
 ---
 title: "Francis Agent"
-description: "Ask the Francis Agent about model values, formulas, structure, journal entries, and data sources."
+description: "Ask the Francis Agent about model values, formulas, structure, journal entries, and data sources, and have it make changes to your model."
 sidebarTitle: "AI agent"
 icon: "location-arrow"
 ---
 
 {/* <video controls className="w-full aspect-video rounded-xl" poster="/images/features/ai-agent.jpg" src="/videos/features/ai-agent.mp4" /> */}
 
-The Francis Agent is a chat assistant that sits inside your model. Ask it about values, [formulas](/features/using-francis/formulas), model structure, journal entries, and data sources. It reads and analyzes that data to answer questions, summarize findings, and help you troubleshoot.
+The Francis Agent is a chat assistant that sits inside your model. Ask it about values, [formulas](/features/using-francis/formulas), model structure, journal entries, and data sources. It reads and analyzes that data to answer questions, summarize findings, and help you troubleshoot. For Editors, Admins, and Owners, it can also [make changes to the model](#let-the-agent-change-your-model).
 
 ## Enable the AI agent
 
-AI features are off by default. Only workspace Owners can enable them, and once enabled they are on for every member of the workspace. There are two ways to do it:
+AI features are off by default. Only workspace Owners can enable them, and once enabled they are on for every member of the workspace.
 
-- Go to **Settings > Workspace > General > Artificial intelligence** and click **Enable**
-- Open a model, click **Agent** in the top right corner, and click **Enable**
+Go to **Settings > Workspace > Francis Agent**, turn on **Enable Francis Agent**, and click **Enable Francis Agent** to confirm. Until an Owner does this, the **Agent** button in the model is disabled.
 
 By enabling AI features, the Owner accepts that using them means sharing model data with Francis's AI providers, who process it to generate the reply, as set out in the DPA. Turning AI features off stops any further processing by those providers.
 
@@ -57,7 +56,19 @@ Example prompts:
 - How did we perform on budget vs. actuals for revenue last month?
 - My balance sheet validation in Veloton Ltd is off by 324,304 in April 2026. Can you help me troubleshoot?
 
-The agent reads, analyzes, and summarizes. It doesn't change your model, so apply anything it suggests yourself.
+## Let the agent change your model
+
+If you are an Editor, Admin, or Owner, the agent can change the model for you. Ask it to:
+
+- Set cell values and formulas
+- Add, rename, move, and delete rows, sections, and sheets
+- Match, unmatch, and ignore GL accounts in the account mappings
+- Change the last close, forecast start, and fiscal year start
+- Create and edit [dashboards](/features/using-francis/dashboards)
+
+The agent makes the change right away, without asking for confirmation first, so be specific about the row, period, and value you want.
+
+For Viewers and Limited Viewers, the agent only reads. It can still start a data source refresh for any role.
 
 ## Cost
 

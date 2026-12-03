@@ -45,7 +45,7 @@ Hardcoded works as a placeholder when working from an accountant's estimate. Ent
     *Year-end recognition* fires only in December, summing the full year's profit before tax:
 
     ```typescript
-    = if(if_month(12) = 1, sum("Profit before tax" [-11:0]) * "Effective tax rate"[0], 0)
+    = if(if_month(12) = 1, sum("Profit before tax"[-11:0]) * "Effective tax rate"[0], 0)
     ```
 
     Add the effective tax rate to an assumptions sheet. The BS mechanics are the same regardless of which recognition approach you use.

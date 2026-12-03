@@ -77,7 +77,7 @@ How you add a component depends on its type:
 
 - **Sheets**: in the left sidebar, use **+ Add sheet** at the bottom of the sheet list, or the **+** next to the Sheets title.
 - **Sections**: use the add button below each section. On a sheet with no sections yet, the button appears at the top of the sheet.
-- **Groups, rows, and calculations**: open the action menu of an existing component and choose **Add row**, **Add calculation**, or **Add group**; use keyboard shortcuts; or use the add buttons below each section. The new component appears beneath the one you acted on.
+- **Groups, rows, and calculations**: open the action menu of an existing component and choose **Add row**, **Add calculation**, or **Add group**; use keyboard shortcuts; or use the add buttons below each section. From a row or calculation, the new component appears directly beneath it. From a group or section, it appears inside that group or section.
 
 You can also create a row while mapping GL accounts: drag a GL account onto the row-name area and drop it. Francis creates a row named after the GL account, with that account already mapped.
 
@@ -85,7 +85,7 @@ You can also create a row while mapping GL accounts: drag a GL account onto the 
 
 Drag and drop components to reorganize your model, for example moving a row into a different group or a section onto another sheet. Francis's formula syntax keeps references intact when a component changes position, so moving things doesn't break your model.
 
-You can also move a component from its action menu with **Move to sheet**. Moving a section, you choose the destination sheet. Moving a group, row, or calculation, you choose both the destination sheet and the destination section.
+You can also move a component from its action menu. For a section, choose **Move to sheet** and pick the destination sheet. For a group, row, or calculation, choose **Move to section** and pick the destination section. The list groups the sections by sheet.
 
 ## Component settings
 
@@ -100,16 +100,16 @@ Open the action menu on any component to reach its settings. Not every setting a
   <Accordion title="Duplicate">
     Copies the component and places the copy directly beneath it. Duplicating a sheet or a section brings every row with it, but not the formulas in those rows, so re-enter them on the copy.
 
-    Anything with a [breakdown](/features/using-francis/breakdowns) applied can't be duplicated, whether that's a parent sheet or a single row. Rebuild the structure and the formulas instead.
+    A sheet with a [breakdown](/features/using-francis/breakdowns) applied can't be duplicated, and neither can any component on it. Rebuild the structure and the formulas instead. A row with its own breakdown can be duplicated, but the individual rows inside that breakdown can't.
   </Accordion>
   <Accordion title="Delete">
     Removes the component.
   </Accordion>
   <Accordion title="Add row / Add calculation / Add group">
-    Inserts a new component of that type directly beneath the current one.
+    Inserts a new component of that type: directly beneath a row or calculation, or inside a group or section.
   </Accordion>
-  <Accordion title="Move to sheet">
-    Moves the component to another sheet, choosing the destination section as well for groups, rows, and calculations.
+  <Accordion title="Move to sheet / Move to section">
+    Moves the component. Sections have **Move to sheet**, which moves the section to another sheet. Groups, rows, and calculations have **Move to section**, which moves them to a section on any sheet.
   </Accordion>
   <Accordion title="Breakdown">
     Breaks the component down by entity or dimension. See [breakdowns](/features/using-francis/breakdowns).
@@ -118,7 +118,7 @@ Open the action menu on any component to reach its settings. Not every setting a
     Sets a progress status (To-do, In progress, or Done) on the row or calculation to track work and flag items that need attention.
   </Accordion>
   <Accordion title="Description">
-    Records the intent behind a row, group, or calculation. When the component is part of a breakdown, set the description on the parent sheet, not on an individual unit.
+    Records the intent behind a row, group, or calculation. Set it from the info icon next to the component name, not from the action menu. When the component is part of a breakdown, set the description on the parent sheet, not on an individual unit.
   </Accordion>
   <Accordion title="Aggregate by">
     Sets how a component's values aggregate across spans longer than a month, such as YTD, quarterly, or full year. This affects both the displayed figure and the value used in calculations over those spans. Options are SUM, AVG, W. AVG (weighted average), MIN, MAX, START, END, DELTA, and NONE. SUM suits P&L and cash flow, END suits balance sheet values, and W. AVG suits margins. W. AVG is only available on calculations that express a fraction, since that's the only case where Francis can compute a weighted average.
@@ -168,12 +168,13 @@ Display settings only affect presentation, never the underlying value. Every cel
     <tr><td>Add row</td><td align="center"></td><td align="center">X</td><td align="center">X</td><td align="center">X</td><td align="center">X</td></tr>
     <tr><td>Add calculation</td><td align="center"></td><td align="center">X</td><td align="center">X</td><td align="center">X</td><td align="center">X</td></tr>
     <tr><td>Add group</td><td align="center"></td><td align="center">X</td><td align="center">X</td><td align="center">X</td><td align="center">X</td></tr>
-    <tr><td>Move to sheet</td><td align="center"></td><td align="center">X</td><td align="center">X</td><td align="center">X</td><td align="center">X</td></tr>
+    <tr><td>Move to sheet</td><td align="center"></td><td align="center">X</td><td align="center"></td><td align="center"></td><td align="center"></td></tr>
+    <tr><td>Move to section</td><td align="center"></td><td align="center"></td><td align="center">X</td><td align="center">X</td><td align="center">X</td></tr>
     <tr><td>Type</td><td align="center"></td><td align="center">X</td><td align="center">X</td><td align="center">X</td><td align="center">X</td></tr>
     <tr><td>Decimals</td><td align="center"></td><td align="center">X</td><td align="center">X</td><td align="center">X</td><td align="center">X</td></tr>
     <tr><td>Scale</td><td align="center"></td><td align="center"></td><td align="center">X</td><td align="center">X</td><td align="center">X</td></tr>
     <tr><td>Format</td><td align="center"></td><td align="center"></td><td align="center">X</td><td align="center">X</td><td align="center">X</td></tr>
-    <tr><td>Aggregate by</td><td align="center"></td><td align="center"></td><td align="center">X</td><td align="center">X</td><td align="center">X</td></tr>
+    <tr><td>Aggregate by</td><td align="center"></td><td align="center">X</td><td align="center">X</td><td align="center">X</td><td align="center">X</td></tr>
     <tr><td>Autosum</td><td align="center"></td><td align="center"></td><td align="center">X</td><td align="center"></td><td align="center"></td></tr>
     <tr><td>Status</td><td align="center"></td><td align="center"></td><td align="center"></td><td align="center">X</td><td align="center">X</td></tr>
     <tr><td>Description</td><td align="center"></td><td align="center"></td><td align="center">X</td><td align="center">X</td><td align="center">X</td></tr>
@@ -182,7 +183,9 @@ Display settings only affect presentation, never the underlying value. Every cel
 
 ### Inherited and propagated settings
 
-Display settings inherit down the hierarchy. Set a setting on a parent and every component beneath it inherits it: set the type on a section and it applies to all groups, rows, and calculations within it; set the decimals on a group and every row and calculation under it inherits that value. To override an inherited setting, declare it on the component itself. The rule is simple: a component's own setting always wins, otherwise it falls back to the parent.
+Each component stores its own display settings, and some settings copy down when you set them on a parent. Set **Type** on a section or group and Francis applies it to every component inside, replacing their current type. Set **Decimals** or **Aggregate by** on a section and Francis applies it to every component in the section. On a group, **Decimals** and **Aggregate by** change the group row only. **Scale** and **Format** apply only to the component you set them on. A new component takes the type of its parent.
+
+The copy happens once, at the moment you set the parent. To make one component differ, set it after you set the parent, because a later change on the parent overwrites it.
 
 Statuses propagate the other way, up to groups. If any row within a group has a status set, the most critical status across those rows shows at the group level when the group is collapsed. To-do is treated as the most critical status, so a group containing a mix of To-do, In progress, and Done rows displays To-do. This keeps parts of your model that still need attention visible, even when rows are collapsed inside nested groups.
 
@@ -199,7 +202,7 @@ Statuses propagate the other way, up to groups. If any row within a group has a 
     Duplicating a sheet with a [breakdown](/features/using-francis/breakdowns) applied isn't supported. This is a current limitation rather than anything about how breakdowns work, so there's no modeling reason to work around. Build a new sheet with the structure and formulas you want, then apply the breakdown to it.
   </Accordion>
   <Accordion title="Why can't I duplicate a component inside a breakdown?" id="faq-duplicate-in-breakdown">
-    Structure on a subsheet comes from the parent sheet, so it can't be changed locally. Duplicate the component on the parent sheet instead and the copy syncs to every subsheet. See [breakdowns](/features/using-francis/breakdowns).
+    Structure on a subsheet comes from the parent sheet, so it can't be changed locally. Duplicating is blocked on the parent sheet too. Add a new component on the parent sheet instead, and Francis adds it to every subsheet. See [breakdowns](/features/using-francis/breakdowns).
   </Accordion>
   <Accordion title="Why can't I move a component inside a breakdown?" id="faq-move-in-breakdown">
     Subsheets inherit their structure from the parent sheet, so a move has to happen on the parent. Move the component there and the change syncs to every subsheet.

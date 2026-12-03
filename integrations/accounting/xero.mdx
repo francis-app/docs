@@ -18,8 +18,13 @@ Francis pulls the following data from Xero:
 
 - Journal entries: amount, date, and description
 - GL accounts
+- Tracking categories
 
-Dimensions ("tracking categories") are not currently supported for Xero, but are on the roadmap.
+Each tracking category becomes a dimension, available for [breakdowns](/features/using-francis/breakdowns) in Francis. Journal entries with no tracking option fall under **Unallocated**.
+
+<Note>
+  A connection that shows as **Xero (legacy)** does not source tracking categories and does not get the retained earnings adjustment. Connect the company again through **Xero** to get both.
+</Note>
 
 ## Adjustments
 
@@ -42,7 +47,9 @@ Francis automatically adjusts imported data in two ways.
 
 ### Retained earnings
 
-Xero does not expose its retained earnings account via the API. Francis automatically adjusts for this on other accounting systems, but it is not yet supported for Xero. For now, calculate retained earnings manually by adding net profit to equity:
+Xero calculates the period result when it builds a report and never posts it to an account. To capture it, Francis creates a synthetic equity account named **Accumulated earnings**, which accumulates the profit and loss result month by month. Map it to your retained earnings row.
+
+On a **Xero (legacy)** connection the synthetic account isn't available. Calculate retained earnings manually by adding net profit to equity:
 
 ```typescript
 = "Retained earnings"[-1] + "Net profit"[0]
