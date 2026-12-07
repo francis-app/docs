@@ -280,6 +280,38 @@
     {
       "source": "/guides/documentation/consolidation/splits",
       "destination": "/features/using-francis/breakdowns"
+    },
+    {
+      "source": "/masterclasses/forecasting/revenue-recognition",
+      "destination": "/masterclasses/budgeting-forecasting/bs-forecasting/prepayments"
+    },
+    {
+      "source": "/masterclasses/forecasting/receivables",
+      "destination": "/masterclasses/budgeting-forecasting/bs-forecasting/receivables"
+    },
+    {
+      "source": "/masterclasses/forecasting/vat",
+      "destination": "/masterclasses/budgeting-forecasting/bs-forecasting/vat"
+    },
+    {
+      "source": "/masterclasses/forecasting/headcount",
+      "destination": "/masterclasses/budgeting-forecasting/pnl-forecasting/headcount"
+    },
+    {
+      "source": "/masterclasses/forecasting/methods",
+      "destination": "/masterclasses/budgeting-forecasting/forecasting-approaches"
+    },
+    {
+      "source": "/masterclasses/forecasting/driver-based-forecasting",
+      "destination": "/masterclasses/budgeting-forecasting/forecasting-approaches"
+    },
+    {
+      "source": "/guides",
+      "destination": "/features/overview"
+    },
+    {
+      "source": "/guides/:slug*",
+      "destination": "/features/overview"
     }
   ]
 }
