@@ -271,5 +271,67 @@
     "body": {
       "family": "Inter"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/masterclasses/forecasting/tax",
+      "destination": "/masterclasses/budgeting-forecasting/bs-forecasting/tax"
+    },
+    {
+      "source": "/guides/documentation/consolidation/splits",
+      "destination": "/features/using-francis/breakdowns"
+    },
+    {
+      "source": "/masterclasses/forecasting/receivables",
+      "destination": "/masterclasses/budgeting-forecasting/bs-forecasting/receivables"
+    },
+    {
+      "source": "/masterclasses/forecasting/vat",
+      "destination": "/masterclasses/budgeting-forecasting/bs-forecasting/vat"
+    },
+    {
+      "source": "/masterclasses/forecasting/headcount",
+      "destination": "/masterclasses/budgeting-forecasting/pnl-forecasting/headcount"
+    },
+    {
+      "source": "/masterclasses/forecasting/methods",
+      "destination": "/masterclasses/budgeting-forecasting/forecasting-approaches"
+    },
+    {
+      "source": "/masterclasses/forecasting/driver-based-forecasting",
+      "destination": "/masterclasses/budgeting-forecasting/forecasting-approaches"
+    },
+    {
+      "source": "/guides/getting-started/guides-and-tutorials/balance-sheet/tax-forecast",
+      "destination": "/masterclasses/budgeting-forecasting/bs-forecasting/tax"
+    },
+    {
+      "source": "/guides/getting-started/guides-and-tutorials/headcount-planning",
+      "destination": "/masterclasses/budgeting-forecasting/pnl-forecasting/headcount"
+    },
+    {
+      "source": "/guides/documentation/consolidation/breakdowns",
+      "destination": "/features/using-francis/breakdowns"
+    },
+    {
+      "source": "/guides/documentation/portfolio-management/breakdowns",
+      "destination": "/features/using-francis/breakdowns"
+    },
+    {
+      "source": "/guides/data-sources/currency-conversion",
+      "destination": "/integrations/other/currency"
+    },
+    {
+      "source": "/guides/getting-started/organization-setup/manage-members",
+      "destination": "/features/admin/members-and-roles"
+    },
+    {
+      "source": "/guides",
+      "destination": "/features/overview"
+    },
+    {
+      "source": "/guides/:slug*",
+      "destination": "/features/overview"
+    }
+  ]
 }
