@@ -271,5 +271,15 @@
     "body": {
       "family": "Inter"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/masterclasses/forecasting/tax",
+      "destination": "/masterclasses/budgeting-forecasting/bs-forecasting/tax"
+    },
+    {
+      "source": "/guides/documentation/consolidation/splits",
+      "destination": "/features/using-francis/breakdowns"
+    }
+  ]
 }
